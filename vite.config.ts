@@ -2,6 +2,7 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sentryTanstackStart } from "@sentry/tanstackstart-react/vite";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
@@ -10,6 +11,7 @@ import viteReact from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
+import { clientEnv } from "#/config/env.ts";
 
 const dirname =
 	typeof __dirname !== "undefined"
@@ -31,6 +33,11 @@ const config = defineConfig({
 		tailwindcss(),
 		tanstackStart(),
 		viteReact(),
+		sentryTanstackStart({
+			org: clientEnv.VITE_SENTRY_ORG,
+			project: clientEnv.VITE_SENTRY_PROJECT,
+			authToken: clientEnv.VITE_SENTRY_AUTH_TOKEN,
+		}),
 	],
 	test: {
 		projects: [
