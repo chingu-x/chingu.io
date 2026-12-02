@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/chingu-x/chingu.io/compare/v0.6.0...v0.6.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* homepage project pills display ([29eef37](https://github.com/chingu-x/chingu.io/commit/29eef37963f46e3fd46c9775647c6e91a417995e))
+
 ## [0.6.0](https://github.com/chingu-x/chingu.io/compare/v0.5.1...v0.6.0) (2026-10-27)
 
 
