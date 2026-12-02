@@ -72,7 +72,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 					<h3 className={`${t.h3} my-4`}>{project.title}</h3>
 					<p className="text-base text-neutral-focus">{project.tagline}</p>
 					<p className="desc">{project.description}</p>
-					<ul className="flex mt-6">
+					<ul className="flex flex-wrap gap-y-2 mt-6">
 						{project.stack.map((tech) => (
 							<Badge className={badgeStyles} key={tech}>
 								{tech}
