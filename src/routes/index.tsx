@@ -9,12 +9,18 @@ import { ToolsCloudSection } from "#/components/home/tools.tsx";
 import { ActionButton } from "#/components/shared/buttons/action-button.tsx";
 import { GhostButton } from "#/components/shared/buttons/ghost-button.tsx";
 import { Callout } from "#/components/shared/callout.tsx";
+import { siteUrl } from "#/content/seo.ts";
 import { stats } from "#/content/stats.ts";
 import { pageContainerStyles } from "#/styles/containers.ts";
 import { homeTypography as t } from "#/styles/home";
 import { Separator } from "@/components/ui/separator";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+	head: () => ({
+		meta: [{ property: "og:url", content: `${siteUrl}/` }],
+	}),
+	component: Home,
+});
 
 const heroSectionStyles = `
   flex flex-col gap-10
