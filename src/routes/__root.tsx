@@ -3,6 +3,7 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Footer } from "#/components/shared/layout/footer.tsx";
 import { Nav } from "#/components/shared/layout/nav/nav.tsx";
+import { socialShare } from "#/content/seo.ts";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -18,6 +19,16 @@ export const Route = createRootRoute({
 			{
 				title: "Chingu",
 			},
+			{ name: "description", content: socialShare.description },
+			{ property: "og:type", content: "website" },
+			{ property: "og:site_name", content: "Chingu" },
+			{ property: "og:title", content: socialShare.title },
+			{ property: "og:description", content: socialShare.description },
+			{ property: "og:image", content: socialShare.image.url },
+			{ property: "og:image:width", content: socialShare.image.width },
+			{ property: "og:image:height", content: socialShare.image.height },
+			{ property: "og:image:alt", content: socialShare.image.alt },
+			{ name: "twitter:card", content: "summary_large_image" },
 		],
 		links: [
 			{
